@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gifts — New Year Magic 🎄</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', monospace; }
+
+        body {
+            background: linear-gradient(180deg, #0a1128 0%, #0d1b3a 30%, #12244a 60%, #0a0f1f 100%);
+            min-height: 100vh;
+            color: #d0dce8;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image:
+                radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1px 1px at 30% 40%, rgba(255,255,255,0.4), transparent),
+                radial-gradient(1.5px 1.5px at 50% 10%, rgba(200,230,255,0.7), transparent),
+                radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1.5px 1.5px at 90% 60%, rgba(200,230,255,0.6), transparent);
+            background-size: 300px 300px; background-repeat: repeat;
+            animation: twinkle 4s infinite alternate;
+            pointer-events: none; z-index: 0;
+        }
+        @keyframes twinkle { 0% { opacity: 0.4; } 100% { opacity: 0.8; } }
+
+        body::after {
+            content: '';
+            position: fixed; top: -10%; left: 50%; transform: translateX(-50%);
+            width: 100%; height: 50%;
+            background: radial-gradient(ellipse, rgba(255, 200, 100, 0.06) 0%, transparent 60%);
+            pointer-events: none; z-index: 0;
+        }
+
+        #snowCanvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+
+        .falling-ornament {
+            position: fixed; top: -60px; z-index: 1; pointer-events: none;
+            animation: fall linear infinite; font-size: 1.8rem;
+            filter: drop-shadow(0 0 10px rgba(255, 200, 100, 0.4));
+        }
+        @keyframes fall {
+            0% { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        .garland {
+            position: fixed; top: 0; left: 0; width: 100%; height: 40px;
+            z-index: 200; pointer-events: none;
+            display: flex; justify-content: space-around; align-items: flex-start;
+            padding: 0 10px;
+        }
+        .garland .bulb {
+            width: 9px; height: 13px; border-radius: 50%; margin-top: 6px;
+            animation: bulbGlow 2.5s infinite alternate;
+        }
+        .garland .bulb:nth-child(odd) { animation-delay: 0.5s; }
+        .garland .bulb:nth-child(3n) { animation-delay: 1.2s; }
+        .garland .bulb:nth-child(4n) { animation-delay: 1.8s; }
+        .garland .bulb.red { background: #ff5566; box-shadow: 0 0 12px #ff5566, 0 0 24px rgba(255,85,102,0.6); }
+        .garland .bulb.green { background: #66ffb2; box-shadow: 0 0 12px #66ffb2, 0 0 24px rgba(102,255,178,0.6); }
+        .garland .bulb.gold { background: #ffcc66; box-shadow: 0 0 12px #ffcc66, 0 0 24px rgba(255,204,102,0.6); }
+        .garland .bulb.blue { background: #66ccff; box-shadow: 0 0 12px #66ccff, 0 0 24px rgba(102,204,255,0.6); }
+        @keyframes bulbGlow {
+            0% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+
+        .site-header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10, 17, 40, 0.8);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(160, 216, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            padding: 12px 20px; margin: -20px -20px 20px -20px;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px; padding-top: 45px;
+        }
+
+        .header-logo {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 1.3rem; font-weight: 900; letter-spacing: 3px;
+            text-transform: uppercase; color: #a0d8ff;
+            text-shadow: 0 0 12px rgba(160, 216, 255, 0.6), 0 0 30px rgba(160, 216, 255, 0.3);
+        }
+        .header-logo .snow-icon { font-size: 1.5rem; animation: spin 10s linear infinite; display: inline-block; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .header-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .header-nav .nav-link {
+            background: transparent; border: 1px solid rgba(160, 216, 255, 0.25); color: #8aa8c8;
+            padding: 8px 16px; cursor: pointer; font-size: 0.75rem; font-family: inherit;
+            letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s; border-radius: 4px;
+        }
+        .header-nav .nav-link:hover { border-color: #a0d8ff; color: #a0d8ff; box-shadow: 0 0 15px rgba(160, 216, 255, 0.2); }
+        .header-nav .nav-link.active {
+            background: linear-gradient(135deg, #a0d8ff, #66ccff);
+            color: #0a1128; font-weight: 700; border-color: #a0d8ff;
+            box-shadow: 0 0 20px rgba(160, 216, 255, 0.4);
+        }
+
+        /* Переключатель снега */
+        .snow-toggle {
+            background: transparent; border: 1px solid rgba(160, 216, 255, 0.3); color: #a0d8ff;
+            padding: 8px 12px; cursor: pointer; font-size: 0.7rem; font-family: inherit;
+            letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s;
+            border-radius: 4px; user-select: none;
+        }
+        .snow-toggle:hover { background: rgba(160,216,255,0.1); }
+        .snow-toggle.off { color: #4a6a8a; border-color: #2a3a5a; }
+
+        .header-beta {
+            font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+            color: #a0d8ff; padding: 4px 10px;
+            border: 1px solid rgba(160, 216, 255, 0.4);
+            background: rgba(160, 216, 255, 0.05); border-radius: 4px;
+            animation: betaPulse 3s infinite ease-in-out; user-select: none;
+        }
+        @keyframes betaPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+        /* Таймер */
+        .countdown {
+            display: flex; justify-content: center; gap: 8px;
+            padding: 12px 0 0; flex-wrap: wrap;
+        }
+        .countdown .cd-item {
+            background: rgba(13, 27, 58, 0.7);
+            border: 1px solid rgba(160, 216, 255, 0.2);
+            border-radius: 8px; padding: 8px 14px;
+            text-align: center; min-width: 60px;
+            box-shadow: 0 0 15px rgba(160, 216, 255, 0.05);
+        }
+        .countdown .cd-num {
+            font-size: 1.4rem; font-weight: 900; color: #ffcc66;
+            text-shadow: 0 0 12px rgba(255, 204, 102, 0.5);
+            display: block; line-height: 1;
+        }
+        .countdown .cd-label {
+            font-size: 0.55rem; color: #7a9ab8; letter-spacing: 1px;
+            text-transform: uppercase; margin-top: 4px; display: block;
+        }
+
+        /* Заголовок */
+        .page-title { text-align: center; padding: 15px 0 10px; }
+        .page-title h1 {
+            font-size: 2.6rem; font-weight: 900; letter-spacing: 5px; text-transform: uppercase;
+            background: linear-gradient(135deg, #a0d8ff, #66ccff, #ffcc66, #a0d8ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(160, 216, 255, 0.5));
+            animation: titleShimmer 6s ease infinite;
+        }
+        @keyframes titleShimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        .page-title p { color: #7a9ab8; font-size: 0.9rem; margin-top: 8px; letter-spacing: 3px; }
+
+        .side-decor {
+            position: fixed; bottom: 20px; font-size: 4.5rem; z-index: 50;
+            pointer-events: none; filter: drop-shadow(0 0 25px rgba(160, 216, 255, 0.4));
+            animation: floatDecor 5s ease-in-out infinite;
+        }
+        .side-decor.left { left: 20px; animation-delay: 0s; }
+        .side-decor.right { right: 20px; animation-delay: 2.5s; }
+        @keyframes floatDecor {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        /* Статистика */
+        .stats-bar {
+            display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+            padding: 10px 0 0; font-size: 0.75rem; color: #7a9ab8;
+            letter-spacing: 1px;
+        }
+        .stats-bar .stat-item { display: flex; align-items: center; gap: 6px; }
+        .stats-bar .stat-val { color: #a0d8ff; font-weight: 700; }
+
+        /* Легенда */
+        .legend {
+            display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+            padding: 10px 0 0; font-size: 0.7rem; letter-spacing: 1px;
+        }
+        .legend .leg-item { display: flex; align-items: center; gap: 5px; }
+        .legend .leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .leg-dot.common { background: #5a7a9a; box-shadow: 0 0 6px #5a7a9a; }
+        .leg-dot.rare { background: #66ccff; box-shadow: 0 0 6px #66ccff; }
+        .leg-dot.epic { background: #b088ff; box-shadow: 0 0 6px #b088ff; }
+        .leg-dot.legendary { background: #ffcc66; box-shadow: 0 0 8px #ffcc66; }
+
+        /* Панели */
+        .panel { display: none; }
+        .panel.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Поиск / сортировка */
+        .toolbar {
+            display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+            margin: 20px 0 10px;
+        }
+        .search-input {
+            background: rgba(13, 27, 58, 0.8); border: 1px solid rgba(160, 216, 255, 0.3);
+            color: #e8f0f8; padding: 9px 16px; font-family: inherit; font-size: 0.85rem;
+            border-radius: 6px; min-width: 220px; outline: none;
+            transition: border-color 0.3s;
+        }
+        .search-input::placeholder { color: #4a6a8a; }
+        .search-input:focus { border-color: #a0d8ff; box-shadow: 0 0 15px rgba(160, 216, 255, 0.2); }
+
+        .sort-btn {
+            background: transparent; border: 1px solid rgba(160, 216, 255, 0.2); color: #6a8aa8;
+            padding: 9px 14px; cursor: pointer; font-size: 0.75rem; font-family: inherit;
+            letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s;
+            border-radius: 6px;
+        }
+        .sort-btn:hover, .sort-btn.active {
+            border-color: #a0d8ff; color: #a0d8ff; box-shadow: 0 0 12px rgba(160, 216, 255, 0.2);
+        }
+        .sort-btn.active { background: rgba(160, 216, 255, 0.1); }
+
+        .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 20px; }
+        .filter-btn {
+            background: transparent; border: 1px solid rgba(160, 216, 255, 0.2); color: #6a8aa8;
+            padding: 8px 18px; cursor: pointer; font-size: 0.8rem; font-family: inherit;
+            letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; border-radius: 4px;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            border-color: #a0d8ff; color: #a0d8ff; box-shadow: 0 0 15px rgba(160, 216, 255, 0.2);
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, #a0d8ff, #66ccff);
+            color: #0a1128; font-weight: 700; border-color: #a0d8ff;
+        }
+
+        /* Сетка */
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px; padding-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(13, 27, 58, 0.65);
+            border: 1px solid rgba(160, 216, 255, 0.12);
+            border-radius: 14px; padding: 20px 16px;
+            text-align: center; position: relative;
+            transition: all 0.35s ease; cursor: pointer;
+            backdrop-filter: blur(6px); overflow: hidden;
+        }
+        .card::after {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255, 204, 102, 0.1) 50%, transparent 60%);
+            transform: rotate(45deg); transition: all 0.6s; opacity: 0; pointer-events: none;
+        }
+        .card:hover::after { opacity: 1; }
+        .card:hover {
+            border-color: rgba(255, 204, 102, 0.5);
+            box-shadow: 0 8px 35px rgba(255, 204, 102, 0.2);
+            transform: translateY(-6px); background: rgba(13, 27, 58, 0.9);
+        }
+
+        .gift-image-wrapper {
+            width: 100%; height: 110px; display: flex; align-items: center; justify-content: center;
+            margin-bottom: 12px;
+        }
+        .gift-image {
+            max-width: 100%; max-height: 100%; object-fit: contain;
+            filter: drop-shadow(0 0 12px rgba(160, 216, 255, 0.3));
+            transition: transform 0.35s; border-radius: 8px;
+        }
+        .card:hover .gift-image { transform: scale(1.1) rotate(-2deg); }
+        .gift-image-fallback { display: none; font-size: 2.8rem; filter: drop-shadow(0 0 12px rgba(160,216,255,0.5)); }
+
+        .card h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; color: #e8f0f8; text-transform: uppercase; letter-spacing: 1px; }
+        .card .rarity { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: 700; }
+        .rarity.common { color: #5a7a9a; }
+        .rarity.rare { color: #66ccff; text-shadow: 0 0 8px rgba(102,204,255,0.5); }
+        .rarity.epic { color: #b088ff; text-shadow: 0 0 8px rgba(176,136,255,0.5); }
+        .rarity.legendary { color: #ffcc66; text-shadow: 0 0 10px rgba(255,204,102,0.6); }
+
+        .price { font-size: 1.1rem; font-weight: 900; color: #a0d8ff; margin-bottom: 12px; text-shadow: 0 0 10px rgba(160,216,255,0.4); }
+
+        .buy-btn {
+            display: inline-block; width: 100%; padding: 10px 0;
+            border: 1px solid rgba(160, 216, 255, 0.4); background: transparent; color: #a0d8ff;
+            font-size: 0.75rem; font-family: inherit; font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+            transition: all 0.3s; border-radius: 6px;
+        }
+        .buy-btn:hover { background: linear-gradient(135deg, #a0d8ff, #66ccff); color: #0a1128; box-shadow: 0 0 20px rgba(160,216,255,0.4); }
+
+        .badge {
+            position: absolute; top: 10px; right: 10px;
+            background: linear-gradient(135deg, #ff5566, #ffcc66); color: #fff;
+            font-size: 0.55rem; padding: 3px 8px; font-weight: 900; letter-spacing: 1px;
+            z-index: 10; border-radius: 4px; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%,100% { box-shadow: 0 0 8px rgba(255,204,102,0.5); } 50% { box-shadow: 0 0 18px rgba(255,204,102,0.9); } }
+
+        /* Кнопка избранного */
+        .fav-btn {
+            position: absolute; top: 10px; left: 10px; z-index: 11;
+            background: rgba(5, 10, 25, 0.6); border: 1px solid rgba(160, 216, 255, 0.2);
+            color: #4a6a8a; width: 30px; height: 30px; border-radius: 50%;
+            cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; justify-content: center;
+            transition: all 0.25s; font-family: inherit; padding: 0;
+        }
+        .fav-btn:hover { border-color: #ff5566; color: #ff5566; transform: scale(1.1); }
+        .fav-btn.active { color: #ff5566; border-color: #ff5566; background: rgba(255, 85, 102, 0.15); box-shadow: 0 0 12px rgba(255, 85, 102, 0.4); }
+
+        /* Кликер */
+        .clicker-tab-content {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 40px 20px; text-align: center; position: relative;
+        }
+        .clicker-tab-content h2 {
+            color: #a0d8ff; font-size: 1.5rem; letter-spacing: 4px; text-transform: uppercase;
+            margin-bottom: 30px; text-shadow: 0 0 20px rgba(160, 216, 255, 0.5);
+        }
+        .clicker-big-count {
+            font-size: 4rem; font-weight: 900; color: #fff; margin-bottom: 30px;
+            text-shadow: 0 0 30px rgba(160, 216, 255, 0.6); display: flex; align-items: center; gap: 12px;
+        }
+        .clicker-big-count .star-symbol { color: #a0d8ff; font-size: 3rem; filter: drop-shadow(0 0 15px rgba(160, 216, 255, 0.8)); }
+        .clicker-big-btn {
+            width: 200px; height: 200px; border-radius: 50%;
+            border: 3px solid #a0d8ff; background: radial-gradient(circle, rgba(160, 216, 255, 0.15), transparent);
+            color: #a0d8ff; font-size: 4rem; cursor: pointer; font-family: inherit;
+            transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center;
+            user-select: none; box-shadow: 0 0 40px rgba(160, 216, 255, 0.2);
+            position: relative; z-index: 2;
+        }
+        .clicker-big-btn:hover { box-shadow: 0 0 60px rgba(160, 216, 255, 0.5); }
+        .clicker-big-btn:active { transform: scale(0.92); box-shadow: 0 0 80px rgba(160, 216, 255, 0.8); }
+        .clicker-tab-hint { color: #4a6a8a; font-size: 0.8rem; margin-top: 30px; letter-spacing: 2px; }
+
+        /* Фейерверк */
+        #fireworksCanvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 999;
+        }
+
+        /* Модалка */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 10, 25, 0.88); z-index: 1000;
+            justify-content: center; align-items: center; padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: linear-gradient(180deg, #0d1b3a, #0a1128);
+            border: 1px solid rgba(160, 216, 255, 0.3);
+            box-shadow: 0 0 50px rgba(160, 216, 255, 0.15);
+            border-radius: 16px; max-width: 420px; width: 100%;
+            padding: 30px; position: relative; animation: modalIn 0.35s ease;
+        }
+        @keyframes modalIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+        .modal-close {
+            position: absolute; top: 12px; right: 16px; background: none; border: none;
+            color: #a0d8ff; font-size: 1.5rem; cursor: pointer; font-family: inherit;
+        }
+        .modal-close:hover { color: #fff; }
+        .modal-image { width: 100%; height: 180px; object-fit: contain; margin-bottom: 20px; }
+        .modal h2 { color: #e8f0f8; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; text-align: center; }
+        .modal .modal-rarity { text-align: center; font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 16px; font-weight: 700; }
+        .modal .modal-price { text-align: center; font-size: 1.5rem; color: #a0d8ff; font-weight: 900; margin-bottom: 20px; text-shadow: 0 0 15px rgba(160,216,255,0.4); }
+        .modal .modal-desc { color: #7a9ab8; font-size: 0.8rem; line-height: 1.6; margin-bottom: 20px; text-align: center; }
+        .modal .modal-btn {
+            display: block; width: 100%; padding: 14px 0; border: 1px solid #a0d8ff;
+            background: linear-gradient(135deg, #a0d8ff, #66ccff); color: #0a1128;
+            font-family: inherit; font-weight: 700; font-size: 0.85rem;
+            letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+            transition: all 0.3s; border-radius: 8px;
+        }
+        .modal .modal-btn:hover { background: transparent; color: #a0d8ff; box-shadow: 0 0 25px rgba(160,216,255,0.4); }
+
+        footer { text-align: center; color: #3a5a7a; font-size: 0.7rem; padding: 30px 0 20px; letter-spacing: 1px; }
+
+        @media (max-width: 480px) {
+            .page-title h1 { font-size: 1.6rem; letter-spacing: 2px; }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+            .gift-image-wrapper { height: 80px; }
+            .card { padding: 14px 10px; }
+            .price { font-size: 0.95rem; }
+            .clicker-big-count { font-size: 2.5rem; }
+            .clicker-big-btn { width: 140px; height: 140px; font-size: 2.5rem; }
+            .site-header { padding: 10px 12px; margin: -20px -20px 15px -20px; padding-top: 40px; }
+            .header-logo { font-size: 1rem; }
+            .header-nav .nav-link { padding: 6px 10px; font-size: 0.65rem; }
+            .side-decor { font-size: 2.5rem; bottom: 10px; }
+            .side-decor.left { left: 5px; }
+            .side-decor.right { right: 5px; }
+            .falling-ornament { font-size: 1.2rem; }
+            .countdown .cd-item { min-width: 48px; padding: 6px 10px; }
+            .countdown .cd-num { font-size: 1.1rem; }
+            .search-input { min-width: 160px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="snowCanvas"></canvas>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <div class="falling-ornament" style="left:8%; animation-duration:12s; animation-delay:0s;">🔴</div>
+    <div class="falling-ornament" style="left:22%; animation-duration:15s; animation-delay:2s;">🟡</div>
+    <div class="falling-ornament" style="left:38%; animation-duration:13s; animation-delay:4s;">🔵</div>
+    <div class="falling-ornament" style="left:55%; animation-duration:16s; animation-delay:1s;">🟢</div>
+    <div class="falling-ornament" style="left:70%; animation-duration:14s; animation-delay:3s;">🟣</div>
+    <div class="falling-ornament" style="left:85%; animation-duration:17s; animation-delay:5s;">🟠</div>
+
+    <div class="garland">
+        <div class="bulb red"></div><div class="bulb green"></div><div class="bulb gold"></div>
+        <div class="bulb blue"></div><div class="bulb red"></div><div class="bulb green"></div>
+        <div class="bulb gold"></div><div class="bulb blue"></div><div class="bulb red"></div>
+        <div class="bulb green"></div><div class="bulb gold"></div><div class="bulb blue"></div>
+        <div class="bulb red"></div><div class="bulb green"></div><div class="bulb gold"></div>
+        <div class="bulb blue"></div><div class="bulb red"></div><div class="bulb green"></div>
+        <div class="bulb gold"></div><div class="bulb blue"></div>
+    </div>
+
+    <div class="side-decor left">⛄</div>
+    <div class="side-decor right">🎄</div>
+
+    <header class="site-header">
+        <div class="header-logo">
+            <span class="snow-icon">❄</span>
+            <span>Gifts</span>
+        </div>
+        <nav class="header-nav">
+            <button class="nav-link active" data-tab="gifts">Подарки</button>
+            <button class="nav-link" data-tab="usernames">Юзеры</button>
+            <button class="nav-link" data-tab="favorites">♥ Избранное</button>
+            <button class="nav-link" data-tab="clicker">Кликер</button>
+            <button class="snow-toggle" id="snowToggle">❄ Снег: вкл</button>
+        </nav>
+        <div class="header-beta">beta 0.2.2</div>
+    </header>
+
+    <div class="container">
+        <!-- Таймер -->
+        <div class="countdown" id="countdown">
+            <div class="cd-item"><span class="cd-num" id="cdDays">0</span><span class="cd-label">дней</span></div>
+            <div class="cd-item"><span class="cd-num" id="cdHours">0</span><span class="cd-label">часов</span></div>
+            <div class="cd-item"><span class="cd-num" id="cdMinutes">0</span><span class="cd-label">минут</span></div>
+            <div class="cd-item"><span class="cd-num" id="cdSeconds">0</span><span class="cd-label">секунд</span></div>
+        </div>
+
+        <div class="page-title">
+            <h1>❄ Gifts 🎄</h1>
+            <p>✨ Новогоднее волшебство NFT и юзернеймов ✨</p>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-bar">
+            <span class="stat-item">🎁 Подарков: <span class="stat-val" id="statGifts">0</span></span>
+            <span class="stat-item">@ Юзернеймов: <span class="stat-val" id="statUsers">0</span></span>
+            <span class="stat-item">⭐ Звёзд: <span class="stat-val" id="statStars">0</span></span>
+            <span class="stat-item">♥ В избранном: <span class="stat-val" id="statFavs">0</span></span>
+        </div>
+
+        <!-- Легенда -->
+        <div class="legend">
+            <span class="leg-item"><span class="leg-dot common"></span> Обычный</span>
+            <span class="leg-item"><span class="leg-dot rare"></span> Редкий</span>
+            <span class="leg-item"><span class="leg-dot epic"></span> Эпический</span>
+            <span class="leg-item"><span class="leg-dot legendary"></span> Легендарный</span>
+        </div>
+
+        <!-- ПАНЕЛЬ: ПОДАРКИ -->
+        <div class="panel active" id="panel-gifts">
+            <div class="toolbar">
+                <input type="text" class="search-input" id="giftSearch" placeholder="🔍 Поиск подарка...">
+                <button class="sort-btn" data-sort="default">По умолчанию</button>
+                <button class="sort-btn" data-sort="price-asc">Цена ↑</button>
+                <button class="sort-btn" data-sort="price-desc">Цена ↓</button>
+                <button class="sort-btn" data-sort="name">По имени</button>
+                <button class="sort-btn" data-sort="popular">Сначала хиты</button>
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="common">Обычные</button>
+                <button class="filter-btn" data-filter="rare">Редкие</button>
+                <button class="filter-btn" data-filter="epic">Эпические</button>
+                <button class="filter-btn" data-filter="legendary">Легендарные</button>
+            </div>
+            <div class="grid" id="giftGrid"></div>
+        </div>
+
+        <!-- ПАНЕЛЬ: ЮЗЕРЫ -->
+        <div class="panel" id="panel-usernames">
+            <div class="toolbar">
+                <input type="text" class="search-input" id="userSearch" placeholder="🔍 Поиск юзернейма...">
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="short">Короткие</button>
+                <button class="filter-btn" data-filter="brand">Бренды</button>
+                <button class="filter-btn" data-filter="name">Имена</button>
+            </div>
+            <div class="grid" id="usernameGrid"></div>
+        </div>
+
+        <!-- ПАНЕЛЬ: ИЗБРАННОЕ -->
+        <div class="panel" id="panel-favorites">
+            <div class="page-title" style="padding:10px 0;">
+                <p>♥ Ваши избранные подарки и юзернеймы</p>
+            </div>
+            <div class="grid" id="favoritesGrid"></div>
+        </div>
+
+        <!-- ПАНЕЛЬ: КЛИКЕР -->
+        <div class="panel" id="panel-clicker">
+            <div class="clicker-tab-content">
+                <h2>🎅 Star Clicker</h2>
+                <div class="clicker-big-count">
+                    <span class="star-symbol">⭐</span>
+                    <span id="clickerCount">0</span>
+                </div>
+                <button class="clicker-big-btn" id="clickerBtn">⭐</button>
+                <p class="clicker-tab-hint">Кликай по звезде, чтобы заработать очки</p>
+            </div>
+        </div>
+
+        <footer>2027 Gifts — New Year Magic 🎄✨</footer>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent"></div>
+    </div>
+
+    <script>
+        // ===== ОБРАТНЫЙ ОТСЧЁТ =====
+        function updateCountdown() {
+            const now = new Date();
+            const target = new Date('2027-01-01T00:00:00');
+            let diff = target - now;
+            if (diff < 0) diff = 0;
+            const days = Math.floor(diff / (1000*60*60*24));
+            const hours = Math.floor((diff / (1000*60*60)) % 24);
+            const minutes = Math.floor((diff / (1000*60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+            document.getElementById('cdDays').textContent = days;
+            document.getElementById('cdHours').textContent = hours;
+            document.getElementById('cdMinutes').textContent = minutes;
+            document.getElementById('cdSeconds').textContent = seconds;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ===== СНЕГ =====
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let W, H, snowflakes = [];
+        let snowEnabled = true;
+
+        function resizeCanvas() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function createSnowflakes() {
+            const count = Math.min(160, Math.floor(W * H / 11000));
+            snowflakes = [];
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * W, y: Math.random() * H,
+                    r: Math.random() * 2.5 + 0.5,
+                    speed: Math.random() * 1.1 + 0.3,
+                    drift: Math.random() * 0.8 - 0.4,
+                    opacity: Math.random() * 0.6 + 0.3
+                });
+            }
+        }
+        createSnowflakes();
+        window.addEventListener('resize', createSnowflakes);
+
+        function drawSnow() {
+            if (!snowEnabled) {
+                ctx.clearRect(0, 0, W, H);
+                requestAnimationFrame(drawSnow);
+                return;
+            }
+            ctx.clearRect(0, 0, W, H);
+            for (let f of snowflakes) {
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(220, 240, 255, ${f.opacity * 0.8})`;
+                ctx.shadowColor = 'rgba(160, 216, 255, 0.6)';
+                ctx.shadowBlur = 6;
+                ctx.fill();
+                f.y += f.speed;
+                f.x += f.drift + Math.sin(f.y / 60) * 0.3;
+                if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+                if (f.x > W + 5) f.x = -5;
+                if (f.x < -5) f.x = W + 5;
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+
+        // Переключатель снега
+        document.getElementById('snowToggle').addEventListener('click', function() {
+            snowEnabled = !snowEnabled;
+            this.textContent = snowEnabled ? '❄ Снег: вкл' : '❄ Снег: выкл';
+            this.classList.toggle('off', !snowEnabled);
+        });
+
+        // ===== ФЕЙЕРВЕРК =====
+        const fwCanvas = document.getElementById('fireworksCanvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let fwW, fwH, particles = [];
+
+        function resizeFw() {
+            fwW = fwCanvas.width = window.innerWidth;
+            fwH = fwCanvas.height = window.innerHeight;
+        }
+        resizeFw();
+        window.addEventListener('resize', resizeFw);
+
+        function createFirework(x, y) {
+            const colors = ['#a0d8ff', '#66ccff', '#ffcc66', '#ff5566', '#66ffb2', '#b088ff'];
+            for (let i = 0; i < 30; i++) {
+                const angle = (Math.PI * 2 / 30) * i;
+                const speed = Math.random() * 4 + 2;
+                particles.push({
+                    x: x, y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 3 + 1
+                });
+            }
+        }
+
+        function updateFireworks() {
+            fwCtx.clearRect(0, 0, fwW, fwH);
+            particles = particles.filter(p => p.life > 0);
+            for (let p of particles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.08;
+                p.vx *= 0.98;
+                p.life -= 0.015;
+                fwCtx.beginPath();
+                fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fwCtx.fillStyle = p.color;
+                fwCtx.globalAlpha = Math.max(0, p.life);
+                fwCtx.shadowColor = p.color;
+                fwCtx.shadowBlur = 8;
+                fwCtx.fill();
+                fwCtx.globalAlpha = 1;
+            }
+            fwCtx.shadowBlur = 0;
+            requestAnimationFrame(updateFireworks);
+        }
+        updateFireworks();
+
+        // ===== ИЗБРАННОЕ =====
+        let favorites = new Set();
+        try {
+            const saved = localStorage.getItem('tgGiftFavorites');
+            if (saved) favorites = new Set(JSON.parse(saved));
+        } catch(e) {}
+
+        function saveFavorites() {
+            try { localStorage.setItem('tgGiftFavorites', JSON.stringify([...favorites])); } catch(e) {}
+            updateStats();
+        }
+
+        function toggleFavorite(id) {
+            if (favorites.has(id)) favorites.delete(id);
+            else favorites.add(id);
+            saveFavorites();
+            renderAll();
+        }
+
+        // ===== ДАННЫЕ =====
+        const realCollections = [
+            { name: 'Kissed Frog', slug: 'kissedfrog', icon: '🐸', rarity: 'rare' },
+            { name: 'Scared Cat', slug: 'scaredcat', icon: '🐱', rarity: 'rare' },
+            { name: 'Resistance Dog', slug: 'resistancedog', icon: '🐕', rarity: 'legendary' },
+            { name: 'Precious Peach', slug: 'preciouspeach', icon: '🍑', rarity: 'epic' },
+            { name: 'Heart Locket', slug: 'heartlocket', icon: '💝', rarity: 'rare' },
+            { name: 'Low Rider', slug: 'lowrider', icon: '🚗', rarity: 'rare' },
+            { name: 'Durov\'s Cap', slug: 'durovscap', icon: '🧢', rarity: 'epic' },
+            { name: 'Myth Masks', slug: 'mythmasks', icon: '🎭', rarity: 'legendary' },
+            { name: 'Toy Bear', slug: 'toybear', icon: '🧸', rarity: 'common' },
+            { name: 'Westside Sign', slug: 'westsidesign', icon: '✋', rarity: 'legendary' },
+            { name: 'Loot Bag', slug: 'lootbag', icon: '🎒', rarity: 'rare' },
+            { name: 'Snoop Dogg', slug: 'snoopdogg', icon: '🐕', rarity: 'common' },
+            { name: 'Cupid Charm', slug: 'cupidcharm', icon: '🏹', rarity: 'rare' },
+            { name: 'Heroic Helmet', slug: 'heroichelmet', icon: '🪖', rarity: 'rare' },
+            { name: 'Liberty Figure', slug: 'libertyfigure', icon: '🗽', rarity: 'rare' },
+            { name: 'Spring Basket', slug: 'springbasket', icon: '🧺', rarity: 'common' },
+            { name: 'Snoop Cigar', slug: 'snoopcigar', icon: '🚬', rarity: 'common' },
+            { name: 'Fine Pen', slug: 'finepen', icon: '🖊️', rarity: 'rare' },
+            { name: 'Easter Egg', slug: 'easteregg', icon: '🥚', rarity: 'common' },
+            { name: 'Swiss Watch', slug: 'swisswatch', icon: '⌚', rarity: 'rare' },
+            { name: 'Happy Brownie', slug: 'happybrownie', icon: '🍫', rarity: 'common' },
+            { name: 'Victory Medal', slug: 'victorymedal', icon: '🏅', rarity: 'common' },
+            { name: 'Lush Bouquet', slug: 'lushbouquet', icon: '💐', rarity: 'common' },
+            { name: 'Astral Shard', slug: 'astralshard', icon: '💠', rarity: 'rare' },
+            { name: 'Plush Pepe', slug: 'plushpepe', icon: '🐸', rarity: 'legendary' },
+            { name: 'Algorithm Cup', slug: 'algorithmcup', icon: '🥇', rarity: 'legendary' },
+            { name: 'Intelligence Cup', slug: 'intelligencecup', icon: '🏆', rarity: 'legendary' },
+            { name: 'Durov\'s Glasses', slug: 'durovsglasses', icon: '🕶️', rarity: 'epic' },
+            { name: 'Nail Bracelet', slug: 'nailbracelet', icon: '📿', rarity: 'epic' },
+            { name: 'Mighty Arm', slug: 'mightyarms', icon: '💪', rarity: 'epic' },
+            { name: 'Mini Oscar', slug: 'minioscar', icon: '🏆', rarity: 'common' },
+            { name: 'Perfume Bottle', slug: 'perfumebottle', icon: '🧴', rarity: 'rare' },
+            { name: 'Ion Gem', slug: 'iongem', icon: '💠', rarity: 'common' },
+            { name: 'Artisan Brick', slug: 'artisanbrick', icon: '🧱', rarity: 'common' },
+            { name: 'Gem Signet', slug: 'gemsignet', icon: '💍', rarity: 'common' },
+            { name: 'Magic Potion', slug: 'magicpotion', icon: '🧪', rarity: 'epic' },
+            { name: 'Sharp Tongue', slug: 'sharptongue', icon: '👅', rarity: 'common' },
+            { name: 'Bonded Ring', slug: 'bondedring', icon: '💍', rarity: 'common' },
+            { name: 'Vintage Cigar', slug: 'vintagecigar', icon: '🚬', rarity: 'rare' },
+            { name: 'Voodoo Doll', slug: 'voodoodoll', icon: '🪆', rarity: 'common' },
+            { name: 'Diamond Ring', slug: 'diamondring', icon: '💎', rarity: 'epic' },
+            { name: 'Signet Ring', slug: 'signetring', icon: '💍', rarity: 'rare' },
+            { name: 'Neko Helmet', slug: 'nekohelmet', icon: '🐱', rarity: 'common' },
+            { name: 'Eternal Rose', slug: 'eternalrose', icon: '🌹', rarity: 'rare' },
+            { name: 'Rare Bird', slug: 'rarebird', icon: '🦜', rarity: 'common' },
+            { name: 'Bling Binky', slug: 'blingbinky', icon: '🍼', rarity: 'common' },
+            { name: 'UFC Strike', slug: 'ufcstrike', icon: '🥊', rarity: 'epic' },
+            { name: 'Trapped Heart', slug: 'trappedheart', icon: '❤️', rarity: 'rare' },
+            { name: 'Lucky Locket', slug: 'luckylocket', icon: '🍀', rarity: 'legendary' },
+            { name: 'Crystal Ball', slug: 'crystalball', icon: '🔮', rarity: 'rare' },
+            { name: 'Mad Pumpkin', slug: 'madpumpkin', icon: '🎃', rarity: 'common' },
+            { name: 'Jingle Bells', slug: 'jinglebells', icon: '🔔', rarity: 'common' },
+            { name: 'Sleigh Bell', slug: 'sleighbell', icon: '🔔', rarity: 'common' },
+            { name: 'Hex Pot', slug: 'hexpot', icon: '🍯', rarity: 'epic' },
+            { name: 'Jelly Bunny', slug: 'jellybunny', icon: '🐰', rarity: 'common' },
+            { name: 'Santa Hat', slug: 'santahat', icon: '🎅', rarity: 'common' },
+            { name: 'Faith Amulet', slug: 'faithamulet', icon: '📿', rarity: 'rare' },
+            { name: 'Eternal Candle', slug: 'eternalcandle', icon: '🕯️', rarity: 'rare' },
+            { name: 'Winter Wreath', slug: 'winterwreath', icon: '🎄', rarity: 'common' },
+            { name: 'Restless Jar', slug: 'restlessjar', icon: '🫙', rarity: 'common' },
+            { name: 'Money Pot', slug: 'moneypot', icon: '💰', rarity: 'common' },
+            { name: 'Khabib\'s Papakha', slug: 'khabibspapakha', icon: '🎩', rarity: 'epic' },
+            { name: 'Swag Bag', slug: 'swagbag', icon: '👜', rarity: 'rare' },
+            { name: 'Light Sword', slug: 'lightsword', icon: '⚔️', rarity: 'rare' },
+            { name: 'Record Player', slug: 'recordplayer', icon: '🎵', rarity: 'common' },
+            { name: 'Snow Mitten', slug: 'snowmitten', icon: '🧤', rarity: 'common' },
+            { name: 'Top Hat', slug: 'tophat', icon: '🎩', rarity: 'common' },
+            { name: 'Valentine Box', slug: 'valentinebox', icon: '💝', rarity: 'common' },
+            { name: 'Whip Cupcake', slug: 'whipcupcake', icon: '🧁', rarity: 'common' },
+            { name: 'Xmas Stocking', slug: 'xmasstocking', icon: '🧦', rarity: 'common' },
+            { name: 'Ginger Cookie', slug: 'gingercookie', icon: '🍪', rarity: 'common' },
+            { name: 'Hanging Star', slug: 'hangingstar', icon: '⭐', rarity: 'common' },
+            { name: 'Homemade Cake', slug: 'homemadecake', icon: '🎂', rarity: 'common' },
+            { name: 'Hypno Lollipop', slug: 'hypnolollipop', icon: '🍭', rarity: 'common' },
+            { name: 'Big Year', slug: 'bigyear', icon: '📅', rarity: 'common' },
+            { name: 'Bow Tie', slug: 'bowtie', icon: '🎀', rarity: 'common' },
+            { name: 'Candy Cane', slug: 'candycane', icon: '🍬', rarity: 'common' },
+            { name: 'Clover Pin', slug: 'cloverpin', icon: '🍀', rarity: 'common' },
+            { name: 'Desk Calendar', slug: 'deskcalendar', icon: '📆', rarity: 'common' },
+            { name: 'Fresh Sock', slug: 'freshsock', icon: '🧦', rarity: 'common' },
+            { name: 'Holiday Drink', slug: 'holidaydrink', icon: '🍹', rarity: 'common' },
+            { name: 'Ice Cream', slug: 'icecream', icon: '🍦', rarity: 'common' },
+            { name: 'Lunar Snake', slug: 'lunarsnake', icon: '🐍', rarity: 'common' },
+            { name: 'Pet Snake', slug: 'petsnake', icon: '🐍', rarity: 'common' },
+            { name: 'Pretty Posy', slug: 'prettyposy', icon: '💐', rarity: 'common' },
+            { name: 'Sky Stiletto', slug: 'skystiletto', icon: '👠', rarity: 'common' },
+            { name: 'Stellar Rocket', slug: 'stellarrocket', icon: '🚀', rarity: 'common' },
+            { name: 'Surge Board', slug: 'surgeboard', icon: '🛹', rarity: 'common' },
+            { name: 'Timeless Book', slug: 'timelessbook', icon: '📖', rarity: 'common' },
+            { name: 'Vice Cream', slug: 'vicecream', icon: '🍨', rarity: 'common' },
+            { name: 'Input Key', slug: 'inputkey', icon: '⌨️', rarity: 'common' },
+            { name: 'Instant Ramen', slug: 'instantramen', icon: '🍜', rarity: 'common' },
+            { name: 'Mood Pack', slug: 'moodpack', icon: '🎭', rarity: 'common' },
+            { name: 'Mousse Cake', slug: 'moussecake', icon: '🍰', rarity: 'common' },
+            { name: 'Ionic Dryer', slug: 'ionicdryer', icon: '💨', rarity: 'common' },
+            { name: 'Jack-in-the-Box', slug: 'jackinthebox', icon: '🎁', rarity: 'common' },
+            { name: 'Starry Notepad', slug: 'starrynotepad', icon: '📒', rarity: 'common' },
+            { name: 'Bunny Muffin', slug: 'bunnymuffin', icon: '🧁', rarity: 'rare' },
+            { name: 'Flying Broom', slug: 'flyingbroom', icon: '🧹', rarity: 'rare' },
+            { name: 'Sakura Flower', slug: 'sakuraflower', icon: '🌸', rarity: 'rare' },
+            { name: 'Genie Lamp', slug: 'genielamp', icon: '🪔', rarity: 'rare' },
+        ];
+
+        const basePrices = { common: 10, rare: 100, epic: 500, legendary: 2000 };
+        const gifts = realCollections.map((col, i) => {
+            const num = (i % 500) + 1;
+            return {
+                id: 'gift_' + i,
+                name: col.name,
+                img: `https://nft.fragment.com/gift/${col.slug}-${num}.webp`,
+                fragmentUrl: `https://fragment.com/gifts?query=${encodeURIComponent(col.name)}`,
+                fallbackIcon: col.icon, rarity: col.rarity,
+                price: basePrices[col.rarity] + (i % 50) * 10,
+                popular: i % 11 === 0,
+                desc: `Коллекция «${col.name}» на Fragment.`
+            };
+        });
+
+        const realUsernames = [
+            { name: '@news', price: '~$1.67M', category: 'short', desc: 'Один из самых дорогих проданных юзернеймов на Fragment.' },
+            { name: '@auto', price: '~$1.47M', category: 'short', desc: 'Короткий словарный юзернейм.' },
+            { name: '@bank', price: '~$1.39M', category: 'short', desc: 'Банковский домен.' },
+            { name: '@liar', price: '~$1M (ставка)', category: 'short', desc: 'На этот юзернейм была ставка в 1 060 000 GRAM.' },
+            { name: '@danbao', price: '~$2.3M', category: 'short', desc: 'Самая крупная зафиксированная продажа юзернейма.' },
+            { name: '@pride', price: '~$256K (оффер)', category: 'short', desc: 'Павлу Дурову предлагали эту сумму.' },
+            { name: '@meta', price: '~$410K', category: 'brand', desc: 'Брендовый юзернейм.' },
+            { name: '@nike', price: '~$330K', category: 'brand', desc: 'Спортивный бренд.' },
+            { name: '@gucci', price: '~$73K', category: 'brand', desc: 'Люксовый бренд.' },
+            { name: '@dior', price: '~$260K', category: 'brand', desc: 'Модный дом.' },
+            { name: '@casino', price: '~$260K', category: 'brand', desc: 'Игорный домен.' },
+            { name: '@fifa', price: '~$260K', category: 'brand', desc: 'Спортивная организация.' },
+            { name: '@igor', price: '~$76K', category: 'name', desc: 'Популярное личное имя.' },
+            { name: '@john', price: '~$41K', category: 'name', desc: 'Распространённое имя.' },
+            { name: '@alex', price: '~$32K', category: 'name', desc: 'Короткое личное имя.' },
+            { name: '@coffee', price: '~$136K (мин. ставка)', category: 'name', desc: 'Словарное слово.' },
+            { name: '@coffeeway', price: '~$760', category: 'name', desc: 'Слово с окончанием.' },
+            { name: '@coffeestore', price: '~$150', category: 'name', desc: 'Слово с окончанием.' },
+            { name: '@coffeeplus', price: '~$15', category: 'name', desc: 'Слово с окончанием.' },
+            { name: '@alex_x', price: '~$150', category: 'name', desc: 'Имя с подчёркиванием.' },
+            { name: '@alex01', price: '~$29', category: 'name', desc: 'Имя с цифрами.' },
+            { name: '@avia', price: '~$1.3M', category: 'short', desc: 'Продан за 800 000 Gram в ноябре 2022.' },
+            { name: '@game', price: '~$820K', category: 'short', desc: 'Продан за 500 000 Gram.' },
+            { name: '@chat', price: '~$1.1M', category: 'short', desc: 'Продан за 700 000 Gram.' },
+            { name: '@king', price: '~$1M', category: 'short', desc: 'Продан за 675 000 Gram.' },
+            { name: '@boss', price: '~$500K', category: 'short', desc: 'Перепродан за 500 000 USDT.' },
+            { name: '@liuhecai', price: '128,888 Gram', category: 'name', desc: 'Недавняя продажа. 43 ставки.' },
+            { name: '@mystery', price: '115,617 Gram', category: 'name', desc: 'Недавняя продажа. 15 ставок.' },
+            { name: '@makima', price: '100,000 Gram', category: 'name', desc: 'Недавняя продажа. 32 ставки.' },
+            { name: '@pikachu', price: '60,000 Gram', category: 'name', desc: 'Популярное имя.' },
+            { name: '@frog', price: '45,000 Gram', category: 'name', desc: 'Короткое слово.' },
+            { name: '@murderer', price: '40,000 Gram', category: 'name', desc: 'Словарное слово.' },
+            { name: '@action', price: '34,650 Gram', category: 'name', desc: 'Словарное слово. 41 ставка.' },
+            { name: '@jinsha', price: '33,075 Gram', category: 'name', desc: 'Недавняя продажа. 14 ставок.' },
+            { name: '@hunter', price: '31,000 Gram', category: 'name', desc: 'Словарное слово.' },
+            { name: '@guess', price: '30,000 Gram', category: 'name', desc: 'Словарное слово.' },
+            { name: '@weixin', price: '28,888 Gram', category: 'name', desc: 'Недавняя продажа. 31 ставка.' },
+            { name: '@japanese', price: '23,000 Gram', category: 'name', desc: 'Недавняя продажа. 35 ставок.' },
+            { name: '@tris', price: '20,950 Gram', category: 'name', desc: 'Короткое имя. 1 ставка.' },
+            { name: '@prime', price: '20,500 Gram', category: 'name', desc: 'Словарное слово. 1 ставка.' },
+            { name: '@austin', price: '20,000 Gram', category: 'name', desc: 'Популярное имя. 1 ставка.' },
+            { name: '@chacha', price: '20,000 Gram', category: 'name', desc: 'Недавняя продажа. 1 ставка.' },
+            { name: '@hwid', price: '20,000 Gram', category: 'name', desc: 'Недавняя продажа. 6 ставок.' },
+            { name: '@goblin', price: '18,500 Gram', category: 'name', desc: 'Недавняя продажа. 1 ставка.' },
+            { name: '@disc', price: '16,000 Gram', category: 'name', desc: 'Короткое имя. 14 ставок.' },
+            { name: '@hgdj', price: '13,300 Gram', category: 'name', desc: 'Недавняя продажа. 8 ставок.' },
+            { name: '@degenerate', price: '12,000 Gram', category: 'name', desc: 'Длинное слово.' },
+            { name: '@cloudy', price: '11,450 Gram', category: 'name', desc: 'Недавняя продажа. 1 ставка.' },
+            { name: '@yoru', price: '8,808 Gram', category: 'name', desc: 'Короткое имя. 2 ставки.' },
+            { name: '@ilym', price: '8,322 Gram', category: 'name', desc: 'Короткое имя. 2 ставки.' },
+            { name: '@mother', price: '15,343 Gram (ставка)', category: 'name', desc: 'Активный аукцион.' },
+            { name: '@mastermind', price: '10,000 Gram (ставка)', category: 'name', desc: 'Активный аукцион.' },
+            { name: '@zata', price: '6,968 Gram (ставка)', category: 'name', desc: 'Активный аукцион. 3 ставки.' },
+            { name: '@sgdb', price: '6,869 Gram (ставка)', category: 'name', desc: 'Активный аукцион. 1 ставка.' },
+            { name: '@sggq', price: '6,858 Gram (ставка)', category: 'name', desc: 'Активный аукцион. 1 ставка.' },
+            { name: '@sgdq', price: '6,857 Gram (ставка)', category: 'name', desc: 'Активный аукцион. 1 ставка.' },
+            { name: '@sgkf', price: '6,857 Gram (ставка)', category: 'name', desc: 'Активный аукцион. 1 ставка.' },
+            { name: '@latency', price: '750 Gram', category: 'name', desc: 'Недавняя продажа.' },
+            { name: '@huggy', price: '710 Gram', category: 'name', desc: 'Недавняя продажа.' },
+            { name: '@columbine', price: '638 Gram', category: 'name', desc: 'Недавняя продажа.' },
+            { name: '@killyou', price: '388 Gram', category: 'name', desc: 'Недавняя продажа.' },
+            { name: '@pageant', price: '245 Gram', category: 'name', desc: 'Недавняя продажа.' },
+            { name: '@tocka', price: '236 Gram', category: 'name', desc: 'Недавняя продажа.' },
+            { name: '@knipex', price: '196 Gram', category: 'name', desc: 'Недавняя продажа.' },
+            { name: '@temmie', price: '185 Gram', category: 'name', desc: 'Недавняя продажа.' },
+            { name: '@verify', price: '22,856 Gram', category: 'name', desc: 'Перепродан за 22 856 Gram в 2026.' },
+        ];
+
+        // Присваиваем id юзернеймам
+        realUsernames.forEach((u, i) => u.id = 'user_' + i);
+
+        const rarityNames = { common
